@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luiz Social Media | Designer Digital</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #06162e;
+      color: #ffffff;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, rgba(77,163,255,0.25), transparent 70%);
+      top: -120px;
+      right: -120px;
+      z-index: -1;
+      animation: pulseLight 6s infinite alternate;
+    }
+
+    @keyframes pulseLight {
+      from { transform: scale(1); opacity: 0.6; }
+      to { transform: scale(1.2); opacity: 1; }
+    }
+
+    header {
+      background: rgba(4, 17, 38, 0.9);
+      backdrop-filter: blur(12px);
+      padding: 22px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 24px;
+      font-weight: bold;
+      color: #ffffff;
+      letter-spacing: 0.5px;
+    }
+
+    .logo-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #4da3ff, #0b2a55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: 900;
+      box-shadow: 0 0 25px rgba(77,163,255,0.45);
+      animation: floatLogo 3s ease-in-out infinite;
+    }
+
+    @keyframes floatLogo {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .logo span {
+      color: #4da3ff;
+    }
+
+    nav a {
+      color: #ffffff;
+      text-decoration: none;
+      margin-left: 25px;
+      font-weight: 500;
+      transition: 0.3s;
+      position: relative;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      width: 0;
+      height: 2px;
+      left: 0;
+      bottom: -6px;
+      background: #4da3ff;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #4da3ff;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 70px 8%;
+      gap: 40px;
+      background: linear-gradient(135deg, #06162e, #0b2a55);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border: 1px solid rgba(77,163,255,0.25);
+      border-radius: 50%;
+      right: 8%;
+      top: 18%;
+      animation: rotateCircle 14s linear infinite;
+    }
+
+    @keyframes rotateCircle {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .hero-text {
+      max-width: 620px;
+      position: relative;
+      z-index: 2;
+      animation: fadeUp 1s ease forwards;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(35px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .tag {
+      display: inline-block;
+      background: rgba(77,163,255,0.13);
+      border: 1px solid rgba(77,163,255,0.35);
+      color: #9dccff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .hero-text h1 {
+      font-size: 52px;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .hero-text h1 span {
+      color: #4da3ff;
+      text-shadow: 0 0 25px rgba(77,163,255,0.35);
+    }
+
+    .hero-text p {
+      font-size: 19px;
+      color: #d8e8ff;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #4da3ff, #7cc0ff);
+      color: #031027;
+      padding: 16px 32px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+      box-shadow: 0 10px 28px rgba(77,163,255,0.35);
+      position: relative;
+      overflow: hidden;
+      animation: buttonPulse 2.2s infinite;
+    }
+
+    .btn::before {
+      content: "";
+      position: absolute;
+      width: 45px;
+      height: 100%;
+      background: rgba(255,255,255,0.55);
+      top: 0;
+      left: -70px;
+      transform: skewX(-25deg);
+      transition: 0.6s;
+    }
+
+    .btn:hover::before {
+      left: 120%;
+    }
+
+    .btn:hover {
+      background: #ffffff;
+      transform: translateY(-4px) scale(1.03);
+    }
+
+    @keyframes buttonPulse {
+      0%, 100% { box-shadow: 0 10px 28px rgba(77,163,255,0.35); }
+      50% { box-shadow: 0 10px 38px rgba(77,163,255,0.7); }
+    }
+
+    .hero-visual {
+      position: relative;
+      z-index: 2;
+      width: 390px;
+      min-height: 430px;
+      animation: fadeUp 1.2s ease forwards;
+    }
+
+    .phone-mockup {
+      width: 260px;
+      height: 430px;
+      background: #081a36;
+      border: 10px solid #0d3468;
+      border-radius: 38px;
+      margin: auto;
+      padding: 24px 18px;
+      box-shadow: 0 30px 70px rgba(0,0,0,0.45);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .phone-mockup::before {
+      content: "";
+      position: absolute;
+      width: 90px;
+      height: 6px;
+      background: #19497d;
+      border-radius: 20px;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .post-card {
+      background: linear-gradient(135deg, #123f78, #4da3ff);
+      border-radius: 22px;
+      padding: 18px;
+      margin-top: 28px;
+      animation: floatCard 3.5s ease-in-out infinite;
+    }
+
+    .post-card h3 {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .post-card p {
+      font-size: 14px;
+      color: #eaf4ff;
+    }
+
+    .mini-lines span {
+      display: block;
+      height: 8px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.35);
+      margin: 12px 0;
+    }
+
+    .mini-lines span:nth-child(1) { width: 90%; }
+    .mini-lines span:nth-child(2) { width: 65%; }
+    .mini-lines span:nth-child(3) { width: 78%; }
+
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    .floating-badge {
+      position: absolute;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.18);
+      backdrop-filter: blur(10px);
+      border-radius: 18px;
+      padding: 14px 18px;
+      color: #ffffff;
+      font-weight: bold;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+    }
+
+    .badge-one {
+      left: 0;
+      top: 70px;
+      animation: floatCard 4s ease-in-out infinite;
+    }
+
+    .badge-two {
+      right: 0;
+      bottom: 80px;
+      animation: floatCard 4.5s ease-in-out infinite;
+    }
+
+    section {
+      padding: 80px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 36px;
+      margin-bottom: 15px;
+      color: #4da3ff;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 45px;
+      color: #cfe2ff;
+      font-size: 18px;
+    }
+
+    .about {
+      background: #071b39;
+    }
+
+    .about-content {
+      max-width: 900px;
+      margin: auto;
+      text-align: center;
+      font-size: 18px;
+      color: #d8e8ff;
+    }
+
+    .services-grid, .benefits-grid, .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 25px;
+    }
+
+    .card, .portfolio-item {
+      background: #0b2348;
+      padding: 30px;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before, .portfolio-item::before {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, #4da3ff, transparent);
+      top: 0;
+      left: 0;
+    }
+
+    .card:hover, .portfolio-item:hover {
+      transform: translateY(-8px);
+      background: #103366;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.28);
+    }
+
+    .card h3, .portfolio-item h3 {
+      color: #4da3ff;
+      margin-bottom: 12px;
+      font-size: 22px;
+    }
+
+    .card p, .portfolio-item p {
+      color: #d8e8ff;
+    }
+
+    .portfolio-item {
+      min-height: 230px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      background: linear-gradient(135deg, #0b2348, #123f78);
+    }
+
+    .portfolio-image {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, rgba(77,163,255,0.8), rgba(255,255,255,0.12));
+      top: 25px;
+      right: 25px;
+      transform: rotate(8deg);
+      opacity: 0.9;
+    }
+
+    .cta {
+      background: linear-gradient(135deg, #0b2a55, #041126);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta::before {
+      content: "";
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: rgba(77,163,255,0.12);
+      left: -100px;
+      bottom: -100px;
+    }
+
+    .cta h2 {
+      font-size: 38px;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .cta p {
+      max-width: 700px;
+      margin: 0 auto 30px;
+      color: #d8e8ff;
+      font-size: 18px;
+      position: relative;
+    }
+
+    footer {
+      background: #030b19;
+      padding: 30px 8%;
+      text-align: center;
+      color: #b9d4ff;
+    }
+
+    footer strong {
+      color: #4da3ff;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      nav a {
+        margin: 0 8px;
+        font-size: 14px;
+      }
+
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .hero-text h1 {
+        font-size: 38px;
+      }
+
+      .hero-visual {
+        width: 100%;
+      }
+
+      .floating-badge {
+        display: none;
+      }
+    }
+  
+
+    .btn .btn-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #031027;
+      color: #4da3ff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.15);
+    }
+
+    .btn::after {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.7), transparent);
+      opacity: 0;
+      transition: 0.4s;
+      pointer-events: none;
+    }
+
+    .btn:hover::after {
+      opacity: 0.35;
+    }
+
+    .logo-icon::after {
+      content: "";
+      position: absolute;
+      width: 65px;
+      height: 65px;
+      border-radius: 20px;
+      border: 1px solid rgba(77,163,255,0.35);
+      animation: logoRing 2.8s infinite ease-in-out;
+    }
+
+    @keyframes logoRing {
+      0%, 100% { transform: scale(0.9); opacity: 0.5; }
+      50% { transform: scale(1.15); opacity: 1; }
+    }
+
+    .logo-icon {
+      position: relative;
+    }
+
+    .creative-shapes {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .shape {
+      position: absolute;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(77,163,255,0.35), rgba(255,255,255,0.08));
+      border: 1px solid rgba(255,255,255,0.12);
+      backdrop-filter: blur(6px);
+      animation: shapeFloat 5s ease-in-out infinite;
+    }
+
+    .shape-1 {
+      width: 72px;
+      height: 72px;
+      left: 7%;
+      bottom: 14%;
+      transform: rotate(18deg);
+    }
+
+    .shape-2 {
+      width: 48px;
+      height: 48px;
+      right: 42%;
+      top: 18%;
+      border-radius: 50%;
+      animation-delay: 1s;
+    }
+
+    .shape-3 {
+      width: 90px;
+      height: 36px;
+      right: 9%;
+      bottom: 14%;
+      animation-delay: 1.8s;
+    }
+
+    @keyframes shapeFloat {
+      0%, 100% { transform: translateY(0) rotate(12deg); }
+      50% { transform: translateY(-18px) rotate(18deg); }
+    }
+
+    .portfolio-image::after {
+      content: "★";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      color: rgba(255,255,255,0.9);
+    }
+
+    .card, .portfolio-item, .about-content {
+      animation: softReveal 0.9s ease both;
+    }
+
+    @keyframes softReveal {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .whatsapp-fixed {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #4da3ff, #ffffff);
+      color: #031027;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 28px;
+      font-weight: bold;
+      z-index: 20;
+      box-shadow: 0 12px 35px rgba(77,163,255,0.55);
+      animation: zapPulse 2s infinite;
+    }
+
+    @keyframes zapPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.09); }
+    }
+
+    .whatsapp-fixed:hover {
+      transform: scale(1.12);
+      background: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <div class="logo-icon">LS</div>
+      Luiz <span>Social Media</span>
+    </div>
+    <nav>
+      <a href="#inicio">Início</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#portfolio">Portfólio</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="creative-shapes">
+        <span class="shape shape-1"></span>
+        <span class="shape shape-2"></span>
+        <span class="shape shape-3"></span>
+      </div>
+      <div class="hero-text">
+        <div class="tag">Designer digital para redes sociais</div>
+        <h1>Design digital que faz sua marca <span>chamar atenção</span></h1>
+        <p>Sou o Luiz, sou designer digital e ajudo empresas, empreendedores e criadores de conteúdo a terem uma presença mais profissional nas redes sociais com artes modernas, criativas e estratégicas.</p>
+        <a href="https://wa.me/5577988900407" class="btn"><span class="btn-icon">➜</span> Solicitar orçamento</a>
+      </div>
+
+      <div class="hero-visual">
+        <div class="floating-badge badge-one">Cards profissionais</div>
+        <div class="phone-mockup">
+          <div class="post-card">
+            <h3>Post moderno</h3>
+            <p>Visual estratégico para destacar sua marca.</p>
+            <div class="mini-lines">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </div>
+        </div>
+        <div class="floating-badge badge-two">+ presença digital</div>
+      </div>
+    </section>
+
+    <section class="about" id="sobre">
+      <h2 class="section-title">Sobre mim</h2>
+      <p class="section-subtitle">Design com criatividade, estratégia e profissionalismo.</p>
+      <div class="about-content">
+        <p>Meu nome é Luiz e trabalho com design digital focado em comunicação visual para redes sociais. Meu objetivo é criar artes que não sejam apenas bonitas, mas que também transmitam confiança, valorizem sua marca e ajudem seu negócio a se posicionar melhor no mercado.</p>
+        <br />
+        <p>Com experiência em criação de conteúdos visuais, desenvolvo materiais personalizados para cada cliente, respeitando o estilo da marca, o público-alvo e a mensagem que precisa ser transmitida.</p>
+      </div>
+    </section>
+
+    <section id="servicos">
+      <h2 class="section-title">Meus serviços</h2>
+      <p class="section-subtitle">Soluções criativas para deixar suas redes sociais mais profissionais.</p>
+      <div class="services-grid">
+        <div class="card">
+          <h3>Cards para redes sociais</h3>
+          <p>Artes modernas para Instagram, WhatsApp, Facebook e outras plataformas, ideais para divulgação, promoções e conteúdo profissional.</p>
+        </div>
+        <div class="card">
+          <h3>Carrosséis</h3>
+          <p>Criação de carrosséis organizados, chamativos e estratégicos para apresentar conteúdos, vender produtos ou explicar serviços.</p>
+        </div>
+        <div class="card">
+          <h3>Banners digitais</h3>
+          <p>Banners para campanhas, anúncios, capas, perfis e materiais promocionais com visual impactante.</p>
+        </div>
+        <div class="card">
+          <h3>Identidade visual digital</h3>
+          <p>Padronização visual para sua marca nas redes sociais, deixando seu perfil mais bonito, confiável e profissional.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="portfolio">
+      <h2 class="section-title">Estilo dos trabalhos</h2>
+      <p class="section-subtitle">Modelos visuais que mostram como sua marca pode se destacar.</p>
+      <div class="portfolio-grid">
+        <div class="portfolio-item">
+          <div class="portfolio-image"></div>
+          <h3>Post promocional</h3>
+          <p>Ideal para divulgar ofertas, serviços e novidades.</p>
+        </div>
+        <div class="portfolio-item">
+          <div class="portfolio-image"></div>
+          <h3>Carrossel informativo</h3>
+          <p>Perfeito para explicar conteúdos e gerar engajamento.</p>
+        </div>
+        <div class="portfolio-item">
+          <div class="portfolio-image"></div>
+          <h3>Banner profissional</h3>
+          <p>Visual forte para campanhas, anúncios e apresentações.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Por que escolher meu trabalho?</h2>
+      <p class="section-subtitle">Design pensado para destacar sua marca e gerar mais valor para o seu negócio.</p>
+      <div class="benefits-grid">
+        <div class="card">
+          <h3>Visual profissional</h3>
+          <p>Artes bem feitas passam mais confiança e aumentam a percepção de valor da sua empresa.</p>
+        </div>
+        <div class="card">
+          <h3>Conteúdo personalizado</h3>
+          <p>Cada design é criado de acordo com a necessidade, estilo e objetivo da sua marca.</p>
+        </div>
+        <div class="card">
+          <h3>Mais destaque nas redes</h3>
+          <p>Designs atrativos ajudam seu conteúdo a chamar mais atenção e melhorar sua presença digital.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="contato">
+      <h2>Vamos criar algo profissional para sua marca?</h2>
+      <p>Entre em contato e solicite um orçamento para cards, carrosséis, banners ou identidade visual para redes sociais.</p>
+      <a href="https://wa.me/5577988900407" class="btn"><span class="btn-icon">☎</span> Chamar no WhatsApp</a>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Luiz Social Media</strong> | Designer Digital</p>
+    <p>Cards • Carrosséis • Banners • Artes para redes sociais</p>
+  </footer>
+  <a href="https://wa.me/5577988900407" class="whatsapp-fixed" aria-label="Chamar Luiz no WhatsApp">💬</a>
+</body>
+</html>
